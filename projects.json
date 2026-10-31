@@ -29,6 +29,19 @@
     "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds."
   },
   {
+    "name": "Cadence",
+    "date": "2026-05-29",
+    "blurb": "A tool for corporate communicators to plan, publish and measure a coordinated set of posts across leaders and channels. Includes a real Slack integration and analytics on reach, reactions and comments.",
+    "tags": [
+      "Next.js",
+      "Postgres",
+      "Slack"
+    ],
+    "live": "https://commsflow-xf68.onrender.com/",
+    "image": "img/commsflow.png",
+    "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds."
+  },
+  {
     "name": "Draft Room",
     "date": "2026-09-29",
     "blurb": "A fantasy football mock draft against eleven AI managers, each with a drafting personality and opinions about your picks. Suggests your best pick and grades every team at the end.",
