@@ -1,5 +1,18 @@
 [
   {
+    "name": "GooglyIQ",
+    "date": "2026-11-21",
+    "blurb": "An Instagram quiz channel run with an AI agent. It writes cricket quizzes, checks every answer against published sources, narrates them in my cloned voice, renders animated reels, then posts them and replies to comments through its own Instagram API agent, all with my approval.",
+    "tags": [
+      "AI agent",
+      "Remotion",
+      "Instagram API"
+    ],
+    "live": "https://www.instagram.com/googlyiq/",
+    "image": "img/googlyiq.png",
+    "doodle": "90 reels in and the cricket ball still wears a cap"
+  },
+  {
     "name": "Tiny Museum",
     "date": "2026-09-29",
     "blurb": "A daily art quiz: ten famous artworks, guess who made them, then get a short, funny note on each. The notes are written by an AI that looks at every painting, then fact-checked by a second AI pass.",
