@@ -1,5 +1,20 @@
 [
   {
+    "name": "Signoff",
+    "date": "2026-12-12",
+    "blurb": "The decision loop for AI agents. My GooglyIQ agent sends every idea here with why now, the evidence and a prediction. I approve, edit or reject from my phone, the agent posts, and Signoff scores the result against the prediction, so the next idea is smarter.",
+    "tags": [
+      "AI agents",
+      "Next.js",
+      "Postgres"
+    ],
+    "live": "https://signoff-sxns.onrender.com",
+    "code": "https://github.com/sam0/signoff",
+    "image": "img/signoff.png",
+    "doodle": "customer zero is a cricket quiz bot",
+    "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds. Sign-in is just me for now."
+  },
+  {
     "name": "GooglyIQ",
     "date": "2026-11-21",
     "blurb": "An Instagram quiz channel run with an AI agent. It writes cricket quizzes, checks every answer against published sources, narrates them in my cloned voice, renders animated reels, then posts them and replies to comments through its own Instagram API agent, all with my approval.",
