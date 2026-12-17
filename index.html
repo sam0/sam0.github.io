@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f3">
 <title>Sameer</title>
 <meta name="description" content="Small web apps by Sameer, a product manager at Microsoft who builds small apps on the side for fun.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✏️</text></svg>">
@@ -12,12 +14,7 @@
   :root {
     --bg: #faf8f3; --ink: #1b1b1e; --muted: #64666e; --card: #ffffff; --line: #e6e1d7;
     --accent: #d9481e; --chip: #f2eee6; --tape: rgba(242, 200, 90, .55); --dot: #e7e1d4;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #141416; --ink: #eceae5; --muted: #9b9ea7; --card: #1c1c20; --line: #2d2d33;
-      --accent: #ff8a5c; --chip: #26262b; --tape: rgba(242, 200, 90, .35); --dot: #232327;
-    }
+    color-scheme: light; /* light only, even when the device is in dark mode */
   }
   * { box-sizing: border-box; }
   body {
