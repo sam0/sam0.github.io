@@ -12,7 +12,9 @@
     "code": "https://github.com/sam0/signoff",
     "image": "img/signoff.png",
     "doodle": "customer zero is a cricket quiz bot",
-    "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds. Sign-in is just me for now."
+    "note": "Free server: the first load can take about 50 seconds. Sign-in is just me for now.",
+    "short": "The approval inbox for AI agents. GooglyIQ's agent pitches every reel here with a prediction; I sign off, and the results teach its next pitch.",
+    "featured": true
   },
   {
     "name": "GooglyIQ",
@@ -25,7 +27,9 @@
     ],
     "live": "https://www.instagram.com/googlyiq/",
     "image": "img/googlyiq.png",
-    "doodle": "90 reels in and the cricket ball still wears a cap"
+    "doodle": "90 reels in and the cricket ball still wears a cap",
+    "short": "An Instagram cricket quiz channel run by an AI agent. It writes and fact-checks quizzes, narrates in my cloned voice, renders reels and posts them.",
+    "featured": true
   },
   {
     "name": "Tiny Museum",
@@ -39,7 +43,8 @@
     "live": "https://sam0.github.io/tiny-museum/",
     "code": "https://github.com/sam0/tiny-museum",
     "image": "img/tiny-museum.png",
-    "doodle": "the AI fact-checker rewrote 60% of the first drafts"
+    "doodle": "the AI fact-checker rewrote 60% of the first drafts",
+    "short": "A daily art quiz: guess who made ten famous works, then read a funny note on each, written by AI and fact-checked by a second AI."
   },
   {
     "name": "SpecBar",
@@ -54,7 +59,8 @@
     "code": "https://github.com/sam0/SpecBar",
     "image": "img/specbar.png",
     "doodle": "dressed as 1985 for no good reason",
-    "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds."
+    "note": "Free server: the first load can take about 50 seconds.",
+    "short": "Describe a product idea in a sentence. Get back a full spec, from personas to launch posts, as a Word doc."
   },
   {
     "name": "Cadence",
@@ -67,7 +73,8 @@
     ],
     "live": "https://commsflow-xf68.onrender.com/",
     "image": "img/commsflow.png",
-    "note": "Runs on a free server. If it's been napping, the first load takes about 50 seconds."
+    "note": "Free server: the first load can take about 50 seconds.",
+    "short": "Plan, publish and measure coordinated posts across leaders and channels, with a real Slack integration."
   },
   {
     "name": "Draft Room",
@@ -81,7 +88,8 @@
     "live": "https://sam0.github.io/draft-room/",
     "code": "https://github.com/sam0/draft-room",
     "image": "img/draft-room.png",
-    "doodle": "Spreadsheet Steve took a defense in round 8"
+    "doodle": "Spreadsheet Steve took a defense in round 8",
+    "short": "A fantasy football mock draft against eleven AI managers, each with opinions about your picks."
   },
   {
     "name": "Dice Showdown",
@@ -95,7 +103,8 @@
     "live": "https://sam0.github.io/dice-showdown/",
     "code": "https://github.com/sam0/dice-showdown",
     "image": "img/dice-showdown.png",
-    "doodle": "Daisy talks trash. She's earned it."
+    "doodle": "Daisy talks trash. She's earned it.",
+    "short": "A dice-calling duel in an old Texas saloon. Play Daisy solo, or pass the phone to a friend."
   },
   {
     "name": "World Cup Fantasy Optimizer",
@@ -109,6 +118,7 @@
     "live": "https://sam0.github.io/world-cup-fantasy-optimizer/",
     "code": "https://github.com/sam0/world-cup-fantasy-optimizer",
     "image": "img/world-cup.png",
-    "doodle": "it trusted Messi. correctly."
+    "doodle": "it trusted Messi. correctly.",
+    "short": "Picks a fantasy squad for each World Cup round from pre-match info, then checks itself against what happened."
   }
 ]
