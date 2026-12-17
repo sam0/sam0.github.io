@@ -13,7 +13,7 @@
 <style>
   :root {
     --bg: #faf8f3; --ink: #1b1b1e; --muted: #64666e; --card: #ffffff; --line: #e6e1d7;
-    --accent: #d9481e; --chip: #f2eee6; --tape: rgba(242, 200, 90, .55); --dot: #e7e1d4; --live: #1e8e3e;
+    --accent: #d9481e; --chip: #f2eee6; --tape: rgba(242, 200, 90, .55); --dot: #e7e1d4;
     color-scheme: light; /* light only, even when the device is in dark mode */
   }
   * { box-sizing: border-box; }
@@ -39,14 +39,6 @@
   .links a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); text-decoration: none; font-weight: 600; font-size: 14px; transition: transform .15s ease; }
   .links a:hover { transform: translateY(-2px) rotate(-1.5deg); }
   .links svg { width: 16px; height: 16px; fill: currentColor; }
-
-  /* One live line of proof */
-  .pulse { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: var(--muted); }
-  .pulse b { color: var(--ink); font-weight: 600; }
-  .pulse .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px rgba(30,142,62,.15); }
-  .pulse [hidden] { display: none; }
-  .pulse .latest { text-decoration: none; border-bottom: 1px dashed var(--line); }
-  .pulse .latest:hover { color: var(--accent); border-color: var(--accent); }
 
   .section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 24px; }
   h2 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: 26px; margin: 0; }
@@ -105,13 +97,6 @@
       <a href="https://linkedin.com/in/samsearth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       <a href="https://github.com/sam0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
     </nav>
-    <div class="pulse" aria-live="polite">
-      <span class="dot" aria-hidden="true"></span>
-      <span><b id="p-apps">8</b> apps live</span>
-      <span id="p-prs-wrap" hidden><b id="p-prs"></b> pull requests merged in 30 days</span>
-      <span id="p-last-wrap" hidden>last shipped <b id="p-last"></b> ago:</span>
-      <a id="p-latest" class="latest" hidden></a>
-    </div>
   </header>
 
   <section class="featured" aria-labelledby="featured-title">
@@ -162,46 +147,12 @@ fetch('projects.json', { cache: 'no-cache' }).then((r) => r.json()).then((items)
 
   const rest = items.filter((p) => !(agent && inbox) || (p !== agent && p !== inbox));
   document.getElementById('count').textContent = `${items.length} live so far, more on the way`;
-  document.getElementById('p-apps').textContent = items.length;
   document.getElementById('grid').innerHTML = rest.map((p, i) => {
     const x = parts(p);
     return `<article class="card" style="--tilt:${TILTS[i % TILTS.length]}">${x.thumb}${p.doodle ? `<div class="doodle">${esc(p.doodle)}</div>` : ''}<div class="body">${x.title}${x.blurb}${x.tags}${x.note}${x.actions}</div></article>`;
   }).join('');
 });
 
-// Live proof: merged pull requests in public repos, from GitHub's search API.
-// No token, so only public work shows. Cached 10 minutes; stays quiet on error.
-const ago = (iso) => {
-  const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000));
-  if (m < 60) return `${m}m`;
-  const h = Math.round(m / 60);
-  return h < 48 ? `${h}h` : `${Math.round(h / 24)}d`;
-};
-(async () => {
-  const KEY = 'shipping-log-v1';
-  let items;
-  try {
-    const c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (c && Date.now() - c.at < 600000) items = c.items;
-  } catch {}
-  if (!items) {
-    const r = await fetch('https://api.github.com/search/issues?q=author:sam0+type:pr+is:merged+is:public&sort=updated&order=desc&per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
-    if (!r.ok) return;
-    const d = await r.json();
-    items = (d.items || []).map((i) => ({ title: i.title, url: i.html_url, repo: i.repository_url.split('/').pop(), at: i.closed_at }));
-    try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), items })); } catch {}
-  }
-  if (!items.length) return;
-  items.sort((a, b) => new Date(b.at) - new Date(a.at));
-  const month = items.filter((i) => Date.now() - new Date(i.at) < 30 * 86400000).length;
-  if (month) { document.getElementById('p-prs').textContent = month; document.getElementById('p-prs-wrap').hidden = false; }
-  document.getElementById('p-last').textContent = ago(items[0].at);
-  document.getElementById('p-last-wrap').hidden = false;
-  const latest = document.getElementById('p-latest');
-  latest.href = items[0].url;
-  latest.textContent = `“${items[0].title}” in ${items[0].repo}`;
-  latest.hidden = false;
-})().catch(() => {});
 </script>
 </body>
 </html>
