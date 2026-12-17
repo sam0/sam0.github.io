@@ -62,6 +62,23 @@
   .soon { border: 2px dashed var(--line); border-radius: 6px; display: grid; place-items: center; min-height: 260px; text-align: center; padding: 24px; color: var(--muted); }
   .soon .scribble { font-size: 26px; }
 
+
+  /* Shipping log: live from GitHub, hidden if GitHub doesn't answer */
+  .log { margin: -8px 0 64px; }
+  .log[hidden] { display: none; }
+  .log-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 0 var(--line), 0 12px 24px rgba(0,0,0,.05); padding: 22px 24px 10px; }
+  .log-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
+  .log-num { display: block; font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: clamp(28px, 5vw, 40px); line-height: 1.1; }
+  .log-label { font-size: 13px; color: var(--muted); }
+  .log-list { list-style: none; margin: 0; padding: 0; }
+  .log-list li + li { border-top: 1px solid var(--line); }
+  .log-list a { display: flex; align-items: baseline; gap: 12px; padding: 11px 0; color: var(--ink); text-decoration: none; }
+  .log-list a:hover .log-title { color: var(--accent); }
+  .log-title { flex: 1; min-width: 0; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .log-repo { font-size: 12px; color: var(--muted); background: var(--chip); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+  .log-when { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 56px; text-align: right; }
+  @media (max-width: 560px) { .log-repo { display: none; } .log-card { padding: 18px 16px 6px; } }
+
   footer { margin-top: 64px; font-size: 13px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -77,6 +94,21 @@
     </nav>
   </header>
 
+  <section class="log" id="log" hidden aria-labelledby="log-title">
+    <div class="section-head">
+      <h2 id="log-title">Shipping log</h2>
+      <span class="scribble">live from GitHub</span>
+    </div>
+    <div class="log-card">
+      <div class="log-stats">
+        <div><span class="log-num" id="log-apps">–</span><span class="log-label">apps live</span></div>
+        <div><span class="log-num" id="log-prs">–</span><span class="log-label">pull requests merged, last 30 days</span></div>
+        <div><span class="log-num" id="log-last">–</span><span class="log-label">since I last shipped</span></div>
+      </div>
+      <ul class="log-list" id="log-list"></ul>
+    </div>
+  </section>
+
   <section>
     <div class="section-head">
       <h2>Things I've built</h2>
@@ -91,6 +123,40 @@
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const TILTS = ['-1.2deg', '0.9deg', '-0.6deg', '1.3deg', '-1deg', '0.5deg'];
 const TAPES = ['-4deg', '3deg', '-2deg', '5deg'];
+
+// Shipping log: public merged pull requests, straight from GitHub's API.
+// No token, so only public repos show. Cached for 10 minutes; hidden on error.
+const ago = (iso) => {
+  const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000));
+  if (m < 60) return `${m}m`;
+  const h = Math.round(m / 60);
+  if (h < 48) return `${h}h`;
+  return `${Math.round(h / 24)}d`;
+};
+async function shippingLog(appCount) {
+  const KEY = 'shipping-log-v1';
+  let items;
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (cached && Date.now() - cached.at < 10 * 60 * 1000) items = cached.items;
+  } catch {}
+  if (!items) {
+    const r = await fetch('https://api.github.com/search/issues?q=author:sam0+type:pr+is:merged+is:public&sort=updated&order=desc&per_page=100', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return;
+    const data = await r.json();
+    items = (data.items || []).map((i) => ({ title: i.title, url: i.html_url, repo: i.repository_url.split('/').pop(), at: i.closed_at }));
+    try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), items })); } catch {}
+  }
+  if (!items.length) return;
+  items.sort((a, b) => new Date(b.at) - new Date(a.at));
+  const month = items.filter((i) => Date.now() - new Date(i.at) < 30 * 86400000).length;
+  document.getElementById('log-apps').textContent = appCount;
+  document.getElementById('log-prs').textContent = month;
+  document.getElementById('log-last').textContent = ago(items[0].at);
+  document.getElementById('log-list').innerHTML = items.slice(0, 5).map((i) => `
+    <li><a href="${esc(i.url)}"><span class="log-title">${esc(i.title)}</span><span class="log-repo">${esc(i.repo)}</span><span class="log-when">${ago(i.at)} ago</span></a></li>`).join('');
+  document.getElementById('log').hidden = false;
+}
 
 fetch('projects.json', { cache: 'no-cache' }).then((r) => r.json()).then((items) => {
   document.getElementById('count').textContent = `${items.length} so far, more on the way`;
@@ -111,6 +177,7 @@ fetch('projects.json', { cache: 'no-cache' }).then((r) => r.json()).then((items)
     </article>`);
   cards.push(`<div class="soon"><div><span class="scribble">next one's cooking…</span><p style="margin:8px 0 0;font-size:14px">Check back tomorrow.</p></div></div>`);
   document.getElementById('grid').innerHTML = cards.join('');
+  shippingLog(items.length).catch(() => {});
 });
 </script>
 </body>
